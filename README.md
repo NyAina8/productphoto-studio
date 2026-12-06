@@ -7,6 +7,7 @@ Landing page statique en anglais pour présenter le projet et valider la demande
 Ouvrir `index.html` dans un navigateur moderne. Les styles, les interactions et les captures utilisent des chemins relatifs. Aucun serveur, framework ou outil de compilation n’est nécessaire.
 
 - `index.html` contient le contenu et les métadonnées de partage.
+- `privacy.html` explique la collecte via Google Forms, les mesures Cloudflare et la procédure de désinscription.
 - `css/style.css` contient la mise en page, les styles responsive et les états d’interaction.
 - `js/main.js` gère le menu, les onglets, l’agrandissement, le formulaire et l’année du pied de page.
 - `assets/images/` contient les quatre maquettes d’origine.
@@ -17,9 +18,12 @@ L’URL de réponse du formulaire publié et les trois identifiants de champs so
 
 L’adresse e-mail est obligatoire et validée par le navigateur. La plateforme et le principal problème sont facultatifs. La mention sous le formulaire précise l’usage de l’adresse e-mail et la possibilité de demander son retrait de la liste.
 
-## Publication sur GitHub Pages
+## Hébergement sur Cloudflare Pages
 
-Placer ces fichiers et le dossier `assets` à la racine de la branche choisie, puis sélectionner cette branche et le dossier racine comme source de GitHub Pages. Après publication, remplacer la valeur relative de `og:image` par l’URL HTTPS absolue de la maquette et ajouter `og:url` avec l’URL publique de la page pour les aperçus de partage.
+Le site est hébergé sur [Cloudflare Pages](https://productphoto-studio.pages.dev/). Le déploiement sert les fichiers statiques `index.html`, `privacy.html`, `css/`, `js/` et `assets/`, sans commande de compilation. La page d’accueil utilise les URL absolues de production pour son URL canonique et ses métadonnées Open Graph.
+
+Cloudflare Web Analytics est activé sur le projet Pages. La balise a été observée dans le HTML servi en production. Le dépôt ne contient aucun script Analytics ajouté manuellement. [Documentation Cloudflare Pages](https://developers.cloudflare.com/pages/how-to/web-analytics/)
+
 
 ## Rapport de réalisation
 
@@ -51,7 +55,7 @@ La landing page est complète et son interface est en anglais. Les quatre maquet
 - Aucun débordement horizontal à 320, 390, 720, 768, 1 024 et 1 440 px. Le haut de page a été inspecté à 390 et 1 366 px.
 - Les liens internes, le menu mobile, les onglets au clavier, l’agrandissement avec restitution du focus et la FAQ ont été retestés. La préférence de réduction des animations a été vérifiée sur ordinateur et mobile.
 - Les cinq combinaisons texte et fond mesurées dans le hero dépassent 4,5:1. Les icônes SVG décoratives sont exclues de l’arbre d’accessibilité et de la navigation au clavier.
-- L’interface reste en anglais et le nom ProductPhoto Studio est conservé. Les quatre fichiers PNG ont gardé leurs empreintes SHA-256. Le formulaire reste déconnecté et bloque l’envoi.
+- L’interface reste en anglais et le nom ProductPhoto Studio est conservé. Les quatre fichiers PNG ont gardé leurs empreintes SHA-256. Le formulaire était déconnecté lors de cette vérification et bloquait l’envoi.
 
 
 ### Connexion à Google Forms
@@ -68,9 +72,17 @@ La landing page est complète et son interface est en anglais. Les quatre maquet
 - Tests dans Chrome sous Windows, avec des vues mobiles émulées. Le header reste visible à mi-page et en bas, sans débordement horizontal, à 320, 390, 720, 768 et 1 366 px. L’ancre Features, l’accès direct à Pricing, le retour en haut et le lien d’évitement ont été vérifiés.
 - Le dernier lien du menu a été atteint à 600 × 240 px. Le défilement fluide et sa désactivation avec la préférence de réduction des animations ont été vérifiés.
 
+### Préparation à la promotion commerciale
+
+- Ajout de la [politique de confidentialité](privacy.html), de ses liens depuis le formulaire et le pied de page, et du lien de contact par e-mail.
+- URL canonique et métadonnées Open Graph absolues sur la page d’accueil. Le nom du produit est protégé de la traduction dans les textes visibles.
+- La page publique, l’image Open Graph et les trois liens de documentation ou de confidentialité externes ont répondu en HTTP 200.
+- Chrome sous Windows a ouvert la politique depuis les deux liens et vérifié le retour à l’accueil, la cible des liens `mailto:` et l’absence de débordement de la politique de 320 à 1 366 px. La page d’accueil a été contrôlée de 320 à 1 440 px. Le header sticky, le menu mobile, les onglets, l’agrandissement des captures, la FAQ et la validation du formulaire ont été retestés.
+- L’équipe a confirmé que la soumission Google Forms en production a réussi. Les essais de cette révision ont contrôlé la validation dans le navigateur sans envoyer de nouvelle inscription.
+
+
 ### Vérifications en attente
 
-- Lors d’une inscription réelle, vérifier la confirmation affichée par Google Forms et la présence de la réponse dans le formulaire.
-- Après publication sur GitHub Pages, vérifier la page à son URL publique ainsi que les aperçus de partage.
+- Après le prochain déploiement Cloudflare Pages, vérifier la politique à son URL publique et les aperçus de partage.
 - Les essais ont été réalisés dans Chrome. Les autres navigateurs n’ont pas été testés.
 
