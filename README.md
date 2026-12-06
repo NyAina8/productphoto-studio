@@ -61,6 +61,13 @@ La landing page est complète et son interface est en anglais. Les quatre maquet
 - La destination, la méthode POST et l’encodage des trois champs ont été vérifiés dans Chrome à partir des données du formulaire. Aucun POST n’a été envoyé à Google Forms pendant les essais.
 - Le formulaire tient à 320, 390, 768 et 1 366 px. La mention sur l’usage de l’adresse e-mail est associée au formulaire pour les technologies d’assistance.
 
+### Header sticky
+
+- Le header reste en haut pendant le défilement. Une ombre légère apparaît après avoir quitté le haut de la page. Le décalage des ancres suit la hauteur du header, y compris quand le menu mobile s’ouvre ou se ferme.
+- Le menu mobile se ferme après le choix d’une section et y déplace le focus. Échap ferme le menu et rend le focus au bouton. Sur un écran peu haut, le menu peut défiler.
+- Tests dans Chrome sous Windows, avec des vues mobiles émulées. Le header reste visible à mi-page et en bas, sans débordement horizontal, à 320, 390, 720, 768 et 1 366 px. L’ancre Features, l’accès direct à Pricing, le retour en haut et le lien d’évitement ont été vérifiés.
+- Le dernier lien du menu a été atteint à 600 × 240 px. Le défilement fluide et sa désactivation avec la préférence de réduction des animations ont été vérifiés.
+
 ### Vérifications en attente
 
 - Lors d’une inscription réelle, vérifier la confirmation affichée par Google Forms et la présence de la réponse dans le formulaire.

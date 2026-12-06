@@ -10,13 +10,23 @@ const waitlistConfig = {
   },
 };
 
+const header = document.querySelector(".site-header");
 const menu = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-nav");
 const mobileLayout = window.matchMedia("(max-width: 720px)");
 
+function syncHeaderHeight() {
+  document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+}
+
+function syncHeaderShadow() {
+  header.classList.toggle("is-scrolled", window.scrollY > 0);
+}
+
 function setMenuOpen(open) {
   menu.setAttribute("aria-expanded", String(open));
   navigation.hidden = mobileLayout.matches && !open;
+  syncHeaderHeight();
 }
 
 function syncNavigation() {
@@ -34,7 +44,7 @@ navigation.addEventListener("click", (event) => {
   section.setAttribute("tabindex", "-1");
   section.focus({ preventScroll: true });
 });
-document.querySelector(".site-header").addEventListener("keydown", (event) => {
+header.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false);
     menu.focus();
@@ -42,6 +52,9 @@ document.querySelector(".site-header").addEventListener("keydown", (event) => {
 });
 mobileLayout.addEventListener("change", syncNavigation);
 syncNavigation();
+new ResizeObserver(syncHeaderHeight).observe(header);
+window.addEventListener("scroll", syncHeaderShadow, { passive: true });
+syncHeaderShadow();
 
 const tabList = document.querySelector(".workflow-tabs");
 const tabs = Array.from(tabList.querySelectorAll("button"));
