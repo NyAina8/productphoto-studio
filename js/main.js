@@ -6,7 +6,10 @@ const waitlistConfig = {
   fields: {
     email: "entry.37297200",
     platform: "entry.680037388",
+    device: "entry.904290392",
+    "weekly-volume": "entry.2019883038",
     challenge: "entry.1015653101",
+    "purchase-intent": "entry.1919570788",
   },
 };
 
@@ -56,76 +59,6 @@ new ResizeObserver(syncHeaderHeight).observe(header);
 window.addEventListener("scroll", syncHeaderShadow, { passive: true });
 syncHeaderShadow();
 
-const tabList = document.querySelector(".workflow-tabs");
-const tabs = Array.from(tabList.querySelectorAll("button"));
-const panels = tabs.map((tab) => document.getElementById(tab.dataset.panel));
-
-function selectTab(index) {
-  tabs.forEach((tab, position) => {
-    const selected = position === index;
-    tab.setAttribute("aria-selected", String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[position].hidden = !selected;
-  });
-}
-
-tabList.setAttribute("role", "tablist");
-tabs.forEach((tab, index) => {
-  const panel = panels[index];
-  tab.setAttribute("role", "tab");
-  tab.setAttribute("aria-controls", panel.id);
-  panel.setAttribute("role", "tabpanel");
-  panel.setAttribute("aria-labelledby", tab.id);
-  tab.addEventListener("click", () => selectTab(index));
-  tab.addEventListener("keydown", (event) => {
-    const destinations = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    };
-    const next = destinations[event.key];
-    if (!Number.isInteger(next)) return;
-    event.preventDefault();
-    selectTab(next);
-    tabs[next].focus();
-  });
-});
-selectTab(0);
-tabList.hidden = false;
-
-const lightbox = document.querySelector(".lightbox");
-
-if (typeof lightbox.showModal === "function") {
-  const enlarged = lightbox.querySelector("img");
-  const viewport = lightbox.querySelector(".lightbox-content");
-  const title = document.querySelector("#lightbox-title");
-  let opener;
-
-  function showScreenshot(panel, trigger) {
-    const screenshot = panel.querySelector("img");
-    opener = trigger;
-    title.textContent = `Concept mockup · ${panel.querySelector("h3").textContent}`;
-    enlarged.alt = screenshot.alt;
-    enlarged.src = screenshot.src;
-    lightbox.showModal();
-    viewport.scrollTo(0, 0);
-  }
-
-  panels.forEach((panel) => {
-    const zoom = panel.querySelector(".zoom");
-    const mockup = panel.querySelector(".mockup-link");
-    zoom.hidden = false;
-    zoom.addEventListener("click", () => showScreenshot(panel, zoom));
-    mockup.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      showScreenshot(panel, mockup);
-    });
-  });
-  lightbox.addEventListener("close", () => opener.focus());
-}
-
 const waitlist = document.querySelector(".signup");
 const fieldIds = Object.values(waitlistConfig.fields);
 const googleFormsEndpoint = /^https:\/\/docs\.google\.com\/forms\/(?:u\/\d+\/)?d\/(?:e\/)?[\w-]+\/formResponse$/;
@@ -139,6 +72,10 @@ if (waitlistConnected) {
   waitlist.method = "post";
   Object.entries(waitlistConfig.fields).forEach(([id, name]) => {
     document.getElementById(id).name = name;
+  });
+  waitlist.addEventListener("formdata", ({ formData }) => {
+    const field = waitlistConfig.fields["purchase-intent"];
+    if (formData.get(field) === "") formData.delete(field);
   });
   waitlist.querySelector("fieldset").disabled = false;
 } else {
